@@ -44,10 +44,23 @@ Example: API returns HTTP 200 | Example: answer is grounded and useful
 
 
 
-# In the absence, what alternatives do we have?
-
-
 # Best Practices?
+
+The biggest mistake is creating one vague metric called AI Quality Score.
+
+Instead:
+
+* Start with failure modes. Ask “How can this system fail?” before asking what to measure.
+* Create a representative eval dataset. Include normal cases, edge cases, difficult cases and real production failures.
+* Use multiple graders. Separate correctness, relevance, groundedness, safety, instruction-following, etc.
+* Prefer deterministic graders where possible. If the answer should contain a specific JSON value or tool call, check it with code rather than another LLM.
+* Use LLM-as-a-judge for subjective tasks. But validate the judge against human reviewers first.
+* Keep a stable golden dataset. Otherwise every model change is being tested against a moving target.
+* Slice the results. A 95% average might hide a 60% result for one important user group or scenario.
+* Run evals continuously. Prompt change, model change, tool change or RAG change should trigger regression evals.
+* Add production failures back into the eval set. Every serious bug should become something the system can never silently regress on.
+* Set launch thresholds. For example, “entitlement correctness must be ≥99% and no critical safety regression.”
+
 
 
 # Anything else?
